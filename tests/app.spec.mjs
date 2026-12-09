@@ -57,7 +57,7 @@ test('forecast end of a task: 24 h for the intern at 4 h/day takes six of his wo
       assigneeId: 'm9',
       start: iso(s),
       end: iso(s + 13),
-      estHours: 24,
+      estimatedHours: 24,
       dedication: 100,
       progress: 0,
       status: 'pending',
@@ -162,5 +162,38 @@ test('actual dates can be left blank, also in a finished task', async ({ page })
   expect(r.proposed[0]).not.toBe('');
   expect(r.proposed[1]).not.toBe('');
   expect(r).toMatchObject({ status: 'done', rs: '', re: '', progress: 100 });
+  expect(errors).toEqual([]);
+});
+
+test('private tasks and projects carry the padlock in the task list', async ({ page }) => {
+  const errors = await newTeam(page);
+  await page.evaluate(async () => {
+    await save('projects', 'pv1', {
+      name: 'Privado secreto',
+      code: 'PV',
+      priv: true,
+      start: todayS(),
+      end: iso(todayN() + 30),
+      ownerId: 'pm',
+      status: 'active',
+    });
+    await save('tasks', 'pt1', {
+      name: 'Tarea en proyecto privado',
+      projectId: 'pv1',
+      assigneeId: 'pm',
+      start: todayS(),
+      end: iso(todayN() + 5),
+      status: 'pending',
+      progress: 0,
+      dedication: 50,
+    });
+  });
+  await show(page, 'tareas');
+  const row = page.locator('tr', { hasText: 'Tarea en proyecto privado' });
+  await expect(row.locator('td').nth(0)).toContainText('🔒');
+  await expect(row.locator('td').nth(1)).toContainText('🔒 Tarea en proyecto privado');
+  await expect(
+    page.locator('tr', { hasText: 'Diseño de la base de datos' }).locator('td').nth(1),
+  ).not.toContainText('🔒');
   expect(errors).toEqual([]);
 });

@@ -181,6 +181,8 @@ Las crea el PM con **+ Tarea** (Gantt), **+ Añadir tarea** o el botón **+** de
   la dedicación del responsable la hace más grande, no más corta. Para que la ayuda la adelante, pon las
   horas estimadas o baja la dedicación del responsable.
 - **Avance** y **horas pendientes**: si dejas las horas pendientes vacías, se calculan a partir del avance.
+  Al subir el avance por encima de 0 en una tarea pendiente, el estado pasa solo a «En curso». Si lo vuelves a
+  0, sigue «En curso»: la tarea puede haber empezado aunque aún no haya nada hecho.
 - **Estado**: Pendiente, En curso, Bloqueada (con motivo) o Completada.
 - **Fechas reales de inicio y fin**: al pasar a «en curso» o «completada», la herramienta propone la fecha
   de hoy. Se pueden dejar en blanco, también en una tarea completada (por ejemplo, si se cumplió lo
@@ -273,8 +275,11 @@ El PM puede arrastrar las barras para cambiar las fechas.
   desplegable (por ejemplo, *Desde hoy (todas las futuras)*). Después puedes **Modificar las
   seleccionadas** (añadir o quitar asistentes, proyecto, tipo, hora y duración) o **Eliminar las
   seleccionadas**.
-- **Importar .ics**: desde un archivo de calendario `.ics` o un correo `.eml` con una convocatoria (Outlook
-  y otros). Los asistentes se reconocen por su correo; sin correo, solo si el nombre coincide exactamente.
+- **Importar .ics**: desde archivos de calendario `.ics` o correos `.eml` con una convocatoria (Outlook y
+  otros). Puedes elegir varios archivos a la vez y añadir más después: se suman a la misma lista (**Vaciar la
+  lista** la deja en blanco). El proyecto y el tipo que elijas se aplican a todas las marcadas; si son de
+  proyectos distintos, regístralas en tandas o ajústalas después con **Editar las seleccionadas**. Los
+  asistentes se reconocen por su correo; sin correo, solo si el nombre coincide exactamente.
 
 ### Thunderbird
 
@@ -752,6 +757,13 @@ un ejemplo.
 ## Historial de versiones
 
 Las versiones marcadas con **todo el equipo a la vez** obligan a que nadie siga usando la anterior.
+
+### 1.5.0 · 09/12/2026
+
+- Importar reuniones: varios archivos `.ics` o `.eml` a la vez, que se suman en una sola lista.
+- Tareas: al subir el avance por encima de 0, una tarea pendiente pasa sola a «En curso».
+- Lista de tareas: candado 🔒 en las tareas y los proyectos privados; la columna «Salud / índice» pasa a
+  llamarse «Seguimiento» y el orden «Por estado de salud», «Por estado».
 
 ### 1.4.0 · 21/11/2026
 

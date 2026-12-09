@@ -7,6 +7,18 @@ Los cambios relevantes se recogen aquí. La herramienta muestra además su fecha
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12-09
+
+- Tasks list: private tasks and projects show the 🔒 padlock, as in the Gantt · Lista de tareas: las tareas y
+  los proyectos privados llevan el candado 🔒, como en el Gantt.
+- Tasks list: the «Salud / índice» column is now «Seguimiento», and the «Por estado de salud» sort is «Por
+  estado» · Lista de tareas: la columna «Salud / índice» pasa a llamarse «Seguimiento», y el orden «Por estado de
+  salud», «Por estado».
+- Importing meetings: several `.ics`/`.eml` files at once, adding up in one list · Importar reuniones: varios
+  archivos `.ics`/`.eml` a la vez, que se suman en una sola lista.
+- Tasks: raising the progress above 0 sets a to-do task to «In progress» · Tareas: subir el avance por encima
+  de 0 pasa una tarea pendiente a «En curso».
+
 ## [1.4.0] — 2026-11-21
 
 - **Single user manual** (`docs/manual.es.md`, `docs/manual.en.md`, and the same text as HTML, also attached

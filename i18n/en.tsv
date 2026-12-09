@@ -403,7 +403,7 @@ Por fin previsto	By forecast end
 Por inicio	By start
 Por proyecto	By project
 Por responsable	By owner
-Por estado de salud	By health
+Por estado	By status
 Por persona	By person
 No hay tareas con estos filtros.	No tasks with these filters.
 =Origen	Origin
@@ -418,8 +418,6 @@ Avance:	Progress:
 Depende de	Depends on
 =Estado	Status
 Estado:	Status:
-Salud / índice	Health / index
-=Salud	Health
 Acaba o está prevista después del fin objetivo del proyecto	Ends or is forecast after the project's target end
 Desde hoy (todas las futuras)	From today (all future ones)
 Todo el año	The whole year
@@ -1437,3 +1435,18 @@ reuniones ·	meetings ·
 Reuniones del	Meetings on
 Sin hora	No time
 asist.	attendees
+Elige uno o varios archivos	Choose one or more
+(convocatorias o calendarios exportados) o	(invitations or exported calendars) or
+correos guardados .eml	saved .eml emails
+que contengan una convocatoria. Puedes añadir más archivos después: se suman a la lista. Verás sus reuniones antes de registrarlas.	containing an invitation. You can add more files later: they add up in the list. You will see their meetings before registering them.
+Archivos .ics o .eml	.ics or .eml files
+Importar reuniones desde archivos .ics o correos (.eml)	Import meetings from .ics files or emails (.eml)
+No encuentro ninguna convocatoria en	No invitation found in
+. Si es un correo, comprueba que es el de la invitación (el que tiene los botones Aceptar / Rechazar).	. If it is an email, check that it is the invitation (the one with the Accept / Decline buttons).
+Sin convocatorias:	No invitations:
+reunión(es) de	meeting(s) from
+archivo(s)	file(s)
+el proyecto y el tipo se aplican a todas las marcadas	the project and type apply to all the ticked ones
+Vaciar la lista	Empty the list
+marcada(s)	ticked
+Privada: solo la ves tú	Private: only you see it

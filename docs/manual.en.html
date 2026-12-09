@@ -274,7 +274,10 @@ lowering the owner’s dedication makes it bigger, not shorter. For the
 help to bring it forward, set the estimated hours or lower the owner’s
 dedication.</li>
 <li><strong>Progress</strong> and <strong>hours remaining</strong>: if
-you leave hours remaining empty, they are derived from progress.</li>
+you leave hours remaining empty, they are derived from progress. Raising
+the progress above 0 on a to-do task changes its status to «In progress»
+automatically. Setting it back to 0 keeps «In progress»: the task may
+have started even if nothing is done yet.</li>
 <li><strong>Status</strong>: To do, In progress, Blocked (with a reason)
 or Done.</li>
 <li><strong>Actual start and end dates</strong>: when the status changes
@@ -434,10 +437,14 @@ example, briefing) and choose the period in the drop-down (for example,
 <em>From today (all future ones)</em>). Then <strong>Modify the selected
 ones</strong> (add or remove attendees, project, type, time and
 duration) or <strong>Delete the selected ones</strong>.</li>
-<li><strong>Import .ics</strong>: from an <code>.ics</code> calendar
-file or an <code>.eml</code> email containing an invitation (Outlook and
-others). Attendees are recognised by their email; without an email, only
-if the name matches exactly.</li>
+<li><strong>Import .ics</strong>: from <code>.ics</code> calendar files
+or <code>.eml</code> emails containing an invitation (Outlook and
+others). You can choose several files at once and add more later: they
+add up in the same list (<strong>Empty the list</strong> clears it). The
+project and type you choose apply to all the ticked meetings; if they
+belong to different projects, register them in batches or adjust them
+afterwards with <strong>Edit selected</strong>. Attendees are recognised
+by their email; without an email, only if the name matches exactly.</li>
 </ul>
 <h3 id="thunderbird">Thunderbird</h3>
 <p>Set up in <em>Projects &amp; team</em>, <strong>Thunderbird</strong>
@@ -1181,7 +1188,17 @@ and forecast date</a>, with formulas and an example.</p>
 <h2 id="version-history">Version history</h2>
 <p>Versions marked <strong>whole team at once</strong> require that
 nobody keeps using the previous one.</p>
-<h3 id="section">1.4.0 · 21/11/2026</h3>
+<h3 id="section">1.5.0 · 09/12/2026</h3>
+<ul>
+<li>Importing meetings: several <code>.ics</code> or <code>.eml</code>
+files at once, adding up in one list.</li>
+<li>Tasks: raising the progress above 0 sets a to-do task to «In
+progress» automatically.</li>
+<li>Tasks list: 🔒 padlock on private tasks and projects; the «Health /
+index» column is now «Follow-up» and the «By health» sort, «By
+status».</li>
+</ul>
+<h3 id="section-1">1.4.0 · 21/11/2026</h3>
 <ul>
 <li>Gantt: several meetings on the same day show as one diamond with
 their number; hovering lists them and clicking opens the list.</li>
@@ -1192,7 +1209,7 @@ the authorship and signature in exported files.</li>
 <li>Single user manual (this document), the same on GitHub and in the
 installation package.</li>
 </ul>
-<h3 id="section-1">1.3.0 · 17/11/2026</h3>
+<h3 id="section-2">1.3.0 · 17/11/2026</h3>
 <ul>
 <li><strong>Task collaborators</strong> with their own dedication:
 counted in their load, the overload warning and the forecast; they get
@@ -1225,14 +1242,14 @@ tasks.</li>
 <li>Members <strong>leaving</strong>, <strong>task handover</strong> and
 <strong>team lead handover</strong>; PM password change.</li>
 </ul>
-<h3 id="section-2">1.0.1 · 13/11/2026</h3>
+<h3 id="section-3">1.0.1 · 13/11/2026</h3>
 <ul>
 <li>Meetings with an <strong>end time</strong> instead of a
 duration.</li>
 <li><strong>Absences by hours</strong>.</li>
 <li>Translation fixes.</li>
 </ul>
-<h3 id="section-3">1.0.0 · 9/11/2026</h3>
+<h3 id="section-4">1.0.0 · 9/11/2026</h3>
 <ul>
 <li>First public version under the name <strong>GanttCrew</strong>.
 Interface in <strong>Spanish and English</strong> (ES | EN switch).</li>

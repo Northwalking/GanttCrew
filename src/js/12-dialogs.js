@@ -380,8 +380,9 @@ function openTask(id, defs = {}) {
     );
   };
   const collect = () => {
-    const status = val('tSt');
     let progress = +$('#tP').value;
+    // a pending task with some progress has started: it is saved as «En curso»
+    const status = val('tSt') === 'pending' && progress > 0 ? 'doing' : val('tSt');
     // Las fechas reales se guardan tal como están en el formulario, también
     // vacías: si se cumplió lo planificado o no se recuerda la fecha real, se
     // dejan en blanco. Solo se proponen al cambiar el estado (tSt.onchange).
@@ -651,6 +652,11 @@ function openTask(id, defs = {}) {
   }
   $('#tP').oninput = () => {
     $('#tPv').textContent = $('#tP').value + '%';
+    // moving the progress above 0 starts the task (back to 0 keeps «En curso»)
+    if (+$('#tP').value > 0 && val('tSt') === 'pending' && !$('#tSt').disabled) {
+      $('#tSt').value = 'doing';
+      $('#tSt').dispatchEvent(new Event('change'));
+    }
     upd();
   };
   if (ME.owner) {

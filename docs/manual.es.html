@@ -288,7 +288,10 @@ así que añadir un colaborador sin bajar la dedicación del responsable la
 hace más grande, no más corta. Para que la ayuda la adelante, pon las
 horas estimadas o baja la dedicación del responsable.</li>
 <li><strong>Avance</strong> y <strong>horas pendientes</strong>: si
-dejas las horas pendientes vacías, se calculan a partir del avance.</li>
+dejas las horas pendientes vacías, se calculan a partir del avance. Al
+subir el avance por encima de 0 en una tarea pendiente, el estado pasa
+solo a «En curso». Si lo vuelves a 0, sigue «En curso»: la tarea puede
+haber empezado aunque aún no haya nada hecho.</li>
 <li><strong>Estado</strong>: Pendiente, En curso, Bloqueada (con motivo)
 o Completada.</li>
 <li><strong>Fechas reales de inicio y fin</strong>: al pasar a «en
@@ -453,10 +456,15 @@ briefing) y elige el periodo en el desplegable (por ejemplo, <em>Desde
 hoy (todas las futuras)</em>). Después puedes <strong>Modificar las
 seleccionadas</strong> (añadir o quitar asistentes, proyecto, tipo, hora
 y duración) o <strong>Eliminar las seleccionadas</strong>.</li>
-<li><strong>Importar .ics</strong>: desde un archivo de calendario
-<code>.ics</code> o un correo <code>.eml</code> con una convocatoria
-(Outlook y otros). Los asistentes se reconocen por su correo; sin
-correo, solo si el nombre coincide exactamente.</li>
+<li><strong>Importar .ics</strong>: desde archivos de calendario
+<code>.ics</code> o correos <code>.eml</code> con una convocatoria
+(Outlook y otros). Puedes elegir varios archivos a la vez y añadir más
+después: se suman a la misma lista (<strong>Vaciar la lista</strong> la
+deja en blanco). El proyecto y el tipo que elijas se aplican a todas las
+marcadas; si son de proyectos distintos, regístralas en tandas o
+ajústalas después con <strong>Editar las seleccionadas</strong>. Los
+asistentes se reconocen por su correo; sin correo, solo si el nombre
+coincide exactamente.</li>
 </ul>
 <h3 id="thunderbird">Thunderbird</h3>
 <p>Se configura en <em>Proyectos y equipo</em>, tarjeta
@@ -1209,7 +1217,17 @@ de trabajo y fecha prevista</a>, con fórmulas y un ejemplo.</p>
 <h2 id="historial-de-versiones">Historial de versiones</h2>
 <p>Las versiones marcadas con <strong>todo el equipo a la vez</strong>
 obligan a que nadie siga usando la anterior.</p>
-<h3 id="section">1.4.0 · 21/11/2026</h3>
+<h3 id="section">1.5.0 · 09/12/2026</h3>
+<ul>
+<li>Importar reuniones: varios archivos <code>.ics</code> o
+<code>.eml</code> a la vez, que se suman en una sola lista.</li>
+<li>Tareas: al subir el avance por encima de 0, una tarea pendiente pasa
+sola a «En curso».</li>
+<li>Lista de tareas: candado 🔒 en las tareas y los proyectos privados;
+la columna «Salud / índice» pasa a llamarse «Seguimiento» y el orden
+«Por estado de salud», «Por estado».</li>
+</ul>
+<h3 id="section-1">1.4.0 · 21/11/2026</h3>
 <ul>
 <li>Gantt: varias reuniones el mismo día se muestran en un solo rombo
 con su número; al pasar el ratón se ven todas y al pulsarlo se abre la
@@ -1221,7 +1239,7 @@ página con la autoría y firma en los archivos exportados.</li>
 <li>Manual de usuario único (este documento), igual en GitHub y en el
 paquete de instalación.</li>
 </ul>
-<h3 id="section-1">1.3.0 · 17/11/2026</h3>
+<h3 id="section-2">1.3.0 · 17/11/2026</h3>
 <ul>
 <li><strong>Colaboradores en las tareas</strong>, con su propia
 dedicación: cuentan en su carga, en el aviso de sobrecarga y en la
@@ -1257,14 +1275,14 @@ avance de sus tareas.</li>
 tareas</strong> y <strong>traspaso de la dirección</strong> del equipo;
 cambio de la contraseña de PM.</li>
 </ul>
-<h3 id="section-2">1.0.1 · 13/11/2026</h3>
+<h3 id="section-3">1.0.1 · 13/11/2026</h3>
 <ul>
 <li>Reuniones con <strong>hora de fin</strong> en lugar de
 duración.</li>
 <li><strong>Ausencias por horas</strong>.</li>
 <li>Correcciones de traducción.</li>
 </ul>
-<h3 id="section-3">1.0.0 · 9/11/2026</h3>
+<h3 id="section-4">1.0.0 · 9/11/2026</h3>
 <ul>
 <li>Primera versión pública con el nombre <strong>GanttCrew</strong>.
 Interfaz en <strong>español e inglés</strong> (selector ES | EN).</li>

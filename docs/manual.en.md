@@ -174,6 +174,8 @@ The PM creates them with **+ Task** (Gantt) or the **+** button on a project row
   lowering the owner's dedication makes it bigger, not shorter. For the help to bring it forward, set the
   estimated hours or lower the owner's dedication.
 - **Progress** and **hours remaining**: if you leave hours remaining empty, they are derived from progress.
+  Raising the progress above 0 on a to-do task changes its status to «In progress» automatically. Setting it
+  back to 0 keeps «In progress»: the task may have started even if nothing is done yet.
 - **Status**: To do, In progress, Blocked (with a reason) or Done.
 - **Actual start and end dates**: when the status changes to «in progress» or «done», the tool proposes
   today's date. They can be left blank, also in a finished task (for example, if the plan was met or the
@@ -263,8 +265,11 @@ The PM can drag bars to change dates.
   type **just one word of the title** in the search box (for example, briefing) and choose the period in the
   drop-down (for example, *From today (all future ones)*). Then **Modify the selected ones** (add or remove
   attendees, project, type, time and duration) or **Delete the selected ones**.
-- **Import .ics**: from an `.ics` calendar file or an `.eml` email containing an invitation (Outlook and
-  others). Attendees are recognised by their email; without an email, only if the name matches exactly.
+- **Import .ics**: from `.ics` calendar files or `.eml` emails containing an invitation (Outlook and
+  others). You can choose several files at once and add more later: they add up in the same list (**Empty
+  the list** clears it). The project and type you choose apply to all the ticked meetings; if they belong to
+  different projects, register them in batches or adjust them afterwards with **Edit selected**. Attendees are
+  recognised by their email; without an email, only if the name matches exactly.
 
 ### Thunderbird
 
@@ -731,6 +736,13 @@ an example.
 ## Version history
 
 Versions marked **whole team at once** require that nobody keeps using the previous one.
+
+### 1.5.0 · 09/12/2026
+
+- Importing meetings: several `.ics` or `.eml` files at once, adding up in one list.
+- Tasks: raising the progress above 0 sets a to-do task to «In progress» automatically.
+- Tasks list: 🔒 padlock on private tasks and projects; the «Health / index» column is now «Follow-up» and the
+  «By health» sort, «By status».
 
 ### 1.4.0 · 21/11/2026
 

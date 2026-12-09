@@ -539,66 +539,81 @@ function openImportICS() {
     toast('Elige primero quién eres.');
     return;
   }
-  const body = `<div class="full hint">Elige un archivo <b>.ics</b> (convocatoria o calendario exportado) o un <b>correo guardado .eml</b> que contenga una convocatoria. Verás sus reuniones antes de registrarlas.</div>
-   <label class="full">Archivo .ics o .eml<input type="file" id="iF" accept=".ics,.eml,text/calendar,message/rfc822"></label>
+  const body = `<div class="full hint">Elige uno o varios archivos <b>.ics</b> (convocatorias o calendarios exportados) o <b>correos guardados .eml</b> que contengan una convocatoria. Puedes añadir más archivos después: se suman a la lista. Verás sus reuniones antes de registrarlas.</div>
+   <label class="full">Archivos .ics o .eml<input type="file" id="iF" multiple accept=".ics,.eml,text/calendar,message/rfc822"></label>
    <div class="full" id="iList"></div>`;
-  openDlg('Importar reuniones desde un .ics o un correo (.eml)', body, null, null, true);
-  $('#iF').onchange = async () => {
-    const f = $('#iF').files[0];
-    if (!f) return;
-    let txt = '';
-    try {
-      txt = await f.text();
-    } catch (e) {
-      toast('No se pudo leer el archivo.');
-      return;
-    }
-    if (/\.eml$/i.test(f.name) || !/BEGIN:VCALENDAR/i.test(txt)) {
-      const c = calendarFromEML(txt);
-      if (c) txt = c;
-    }
-    const evs = parseICS(txt);
-    if (!evs.length) {
-      $('#iList').innerHTML =
-        '<div class="note warn">No encuentro ninguna convocatoria en este archivo. Si es un correo, comprueba que es el de la invitación (el que tiene los botones Aceptar / Rechazar).</div>';
-      return;
-    }
-    const T = todayN(),
-      occ = icsOccurrences(evs, T - 365, T + 400);
-    const existing = new Set(
-      arr('meetings')
-        .map((m) => m.icsKey || (m.tbUid ? m.tbUid + '|' + m.date : ''))
-        .filter(Boolean),
+  openDlg('Importar reuniones desde archivos .ics o correos (.eml)', body, null, null, true);
+  // the list grows with every file chosen; each meeting keeps whether it is ticked
+  let occ = [];
+  const chk = new Map(),
+    files = [],
+    bad = [];
+  const isDup = (o) => {
+    const existing = arr('meetings').some(
+      (m) =>
+        (m.icsKey || (m.tbUid ? m.tbUid + '|' + m.date : '')) === o.key ||
+        (m.date === o.date &&
+          (m.time || '') === (o.time || '') &&
+          String(m.title || '')
+            .trim()
+            .toLowerCase() === o.title.trim().toLowerCase()),
     );
+    return existing;
+  };
+  const marked = () => occ.filter((o) => chk.get(o.key) && !o.dup);
+  const count = () => {
+    const n = marked().length;
+    if ($('#iN')) $('#iN').textContent = n + ' marcada(s)';
+  };
+  const draw = () => {
+    const pj = $('#iP') ? val('iP') : '',
+      ty = $('#iT') ? val('iT') : 'otra';
+    if (!occ.length) {
+      $('#iList').innerHTML = bad.length
+        ? `<div class="note warn">No encuentro ninguna convocatoria en ${bad.map((x) => '«' + esc(x) + '»').join(', ')}. Si es un correo, comprueba que es el de la invitación (el que tiene los botones Aceptar / Rechazar).</div>`
+        : '';
+      return;
+    }
     const rows = occ
-      .map((o, i) => {
-        const dup =
-          existing.has(o.key) ||
-          arr('meetings').some(
-            (m) =>
-              m.date === o.date &&
-              (m.time || '') === (o.time || '') &&
-              String(m.title || '')
-                .trim()
-                .toLowerCase() === o.title.trim().toLowerCase(),
-          );
-        return `<tr><td><input type="checkbox" data-i="${i}" ${dup || o.date < todayS() ? '' : 'checked'} ${dup ? 'disabled' : ''} style="width:auto"></td><td style="white-space:nowrap">${fmt(o.date)} ${o.allDay ? '<span class="mut">día completo</span>' : esc(o.time) + ' · ' + o.duration + ' min'}</td><td>${esc(o.title)}${o.organizer ? `<div class="mut" style="font-size:11.5px">Organiza: ${esc(o.organizer)}</div>` : ''}${o.tzWarn ? `<div class="tag warn" title="La hora se toma tal cual">zona ${esc(o.tz)}: revisa la hora</div>` : ''}</td><td>${o.attendees.map((a) => who(a, true)).join('')}</td><td>${dup ? '<span class="tag mut">ya registrada</span>' : ''}</td></tr>`;
-      })
+      .map(
+        (o, i) =>
+          `<tr><td><input type="checkbox" data-i="${i}" ${chk.get(o.key) && !o.dup ? 'checked' : ''} ${o.dup ? 'disabled' : ''} style="width:auto"></td><td style="white-space:nowrap">${fmt(o.date)} ${o.allDay ? '<span class="mut">día completo</span>' : esc(o.time) + ' · ' + o.duration + ' min'}</td><td>${esc(o.title)}${o.organizer ? `<div class="mut" style="font-size:11.5px">Organiza: ${esc(o.organizer)}</div>` : ''}${o.tzWarn ? `<div class="tag warn" title="La hora se toma tal cual">zona ${esc(o.tz)}: revisa la hora</div>` : ''}</td><td>${o.attendees.map((a) => who(a, true)).join('')}</td><td>${o.dup ? '<span class="tag mut">ya registrada</span>' : ''}</td></tr>`,
+      )
       .join('');
     $('#iList').innerHTML =
-      `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:8px"><label>Proyecto<select id="iP">${opt(
+      `${bad.length ? `<div class="note warn" style="margin-bottom:8px">Sin convocatorias: ${bad.map((x) => '«' + esc(x) + '»').join(', ')}.</div>` : ''}<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:8px"><label>Proyecto<select id="iP">${opt(
         projects().map((p) => [p.id, p.name]),
-        '',
+        pj,
         'General (varios proyectos)',
-      )}</select></label><label>Tipo<select id="iT">${opt(Object.entries(MTYPE), 'otra')}</select></label><span class="hint">${occ.length} reunión(es) en el archivo${occ.length && occ[0].date < todayS() ? ' · las pasadas salen sin marcar' : ''}</span></div>
+      )}</select></label><label>Tipo<select id="iT">${opt(Object.entries(MTYPE), ty)}</select></label><span class="hint">${occ.length} reunión(es) de ${files.length} archivo(s)${occ.some((o) => o.date < todayS()) ? ' · las pasadas salen sin marcar' : ''} · el proyecto y el tipo se aplican a todas las marcadas</span></div>
       <div style="max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px"><table><thead><tr><th><input type="checkbox" id="iAll" style="width:auto"></th><th>Fecha</th><th>Reunión</th><th>Asistentes</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" id="iGo">Registrar las marcadas</button></div>`;
-    $('#iAll').onchange = (e) =>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn" id="iClr">Vaciar la lista</button><span class="sp"></span><span class="mut" id="iN"></span><button class="btn pri" id="iGo">Registrar las marcadas</button></div>`;
+    count();
+    $('#iList')
+      .querySelectorAll('input[data-i]')
+      .forEach(
+        (c) =>
+          (c.onchange = () => {
+            chk.set(occ[+c.dataset.i].key, c.checked);
+            count();
+          }),
+      );
+    $('#iAll').onchange = (e) => {
+      for (const o of occ) if (!o.dup) chk.set(o.key, e.target.checked);
       $('#iList')
         .querySelectorAll('input[data-i]:not([disabled])')
         .forEach((c) => (c.checked = e.target.checked));
+      count();
+    };
+    $('#iClr').onclick = () => {
+      occ = [];
+      chk.clear();
+      files.length = 0;
+      bad.length = 0;
+      draw();
+    };
     $('#iGo').onclick = async () => {
-      const sel = [...$('#iList').querySelectorAll('input[data-i]:checked')].map((c) => occ[+c.dataset.i]);
+      const sel = marked();
       if (!sel.length) {
         toast('Marca al menos una reunión.');
         return;
@@ -628,6 +643,37 @@ function openImportICS() {
       closeDlg();
       toast(`Registradas ${sel.length} reunión(es). Puedes abrir cada una para ajustarla.`);
     };
+  };
+  $('#iF').onchange = async () => {
+    const T = todayN();
+    for (const f of [...$('#iF').files]) {
+      let txt = '';
+      try {
+        txt = await f.text();
+      } catch (e) {
+        bad.push(f.name);
+        continue;
+      }
+      if (/\.eml$/i.test(f.name) || !/BEGIN:VCALENDAR/i.test(txt)) {
+        const c = calendarFromEML(txt);
+        if (c) txt = c;
+      }
+      const evs = parseICS(txt);
+      if (!evs.length) {
+        if (!bad.includes(f.name)) bad.push(f.name);
+        continue;
+      }
+      if (!files.includes(f.name)) files.push(f.name);
+      for (const o of icsOccurrences(evs, T - 365, T + 400)) {
+        if (occ.some((x) => x.key === o.key)) continue;
+        o.dup = isDup(o);
+        occ.push(o);
+        chk.set(o.key, !o.dup && o.date >= todayS());
+      }
+    }
+    occ.sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+    $('#iF').value = '';
+    draw();
   };
 }
 

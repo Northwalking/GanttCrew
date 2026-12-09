@@ -1,5 +1,17 @@
 [
   {
+    "es": "Tareas: las tareas y los proyectos privados llevan el candado 🔒 en la lista, como en el Gantt. La columna «Salud / índice» se llama ahora «Seguimiento» y el orden «Por estado de salud», «Por estado».",
+    "en": "Tasks: private tasks and projects carry the 🔒 padlock in the list, as in the Gantt. The «Health / index» column is now «Follow-up» and the «By health» sort, «By status»."
+  },
+  {
+    "es": "Importar reuniones: puedes elegir varios archivos .ics o .eml a la vez y añadir más después; todas se suman en la misma lista para registrarlas juntas.",
+    "en": "Importing meetings: you can choose several .ics or .eml files at once and add more later; they all add up in the same list to register them together."
+  },
+  {
+    "es": "Tareas: al subir el avance por encima de 0 en una tarea pendiente, su estado pasa solo a «En curso».",
+    "en": "Tasks: raising the progress above 0 on a to-do task changes its status to «In progress» automatically."
+  },
+  {
     "es": "Manual de usuario único: la guía de uso, la puesta en marcha (antes en LEEME) y los traspasos y copias de seguridad están ahora en un solo documento, «MANUAL DE USUARIO.html», el mismo que se publica en GitHub.",
     "en": "Single user manual: the user guide, the setup (previously in the README file of the package) and handovers and backups are now in a single document, «USER MANUAL.html», the same one published on GitHub."
   },

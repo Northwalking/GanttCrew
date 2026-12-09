@@ -460,7 +460,7 @@ function vTareas() {
       ['start', 'Por inicio'],
       ['project', 'Por proyecto'],
       ['member', 'Por responsable'],
-      ['health', 'Por estado de salud'],
+      ['health', 'Por estado'],
     ]
       .map(([v, l]) => `<option value="${v}" ${UI.sort === v ? 'selected' : ''}>${l}</option>`)
       .join(
@@ -498,7 +498,7 @@ function vTareas() {
     return x < y ? -1 : x > y ? 1 : (a.end || '').localeCompare(b.end || '');
   });
   if (!ts.length) return h + `<div class="card empty">No hay tareas con estos filtros.</div>`;
-  h += `<div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Proyecto</th><th>Tarea</th><th>Origen</th><th>Responsable</th><th>Inicio</th><th>Fin plan.</th><th>Fin previsto</th><th>Fin real</th><th>Avance</th><th>Depende de</th><th>Estado</th><th>${ME.owner ? 'Salud / índice' : 'Salud'}</th></tr></thead><tbody>`;
+  h += `<div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Proyecto</th><th>Tarea</th><th>Origen</th><th>Responsable</th><th>Inicio</th><th>Fin plan.</th><th>Fin previsto</th><th>Fin real</th><th>Avance</th><th>Depende de</th><th>Estado</th><th>Seguimiento</th></tr></thead><tbody>`;
   for (const t of ts) {
     const p = S.projects[t.projectId];
     const o = ORIG[t.origin] || ORIG.plan;
@@ -508,7 +508,7 @@ function vTareas() {
           `<div style="white-space:nowrap">${x.status === 'done' ? '✓' : '⏳'} ${esc(x.name.length > 28 ? x.name.slice(0, 27) + '…' : x.name)} ${who(x.assigneeId, true)}</div>`,
       )
       .join('');
-    h += `<tr class="click" data-task="${t.id}"><td><span class="who"><span class="dot" style="background:${esc(p?.color || '#98a2b3')}"></span>${esc(p?.code || p?.name || '—')}</span></td><td><b style="font-weight:500">${esc(t.name)}</b>${t.priority === 'alta' ? ' <span class="tag bad">alta</span>' : ''} ${depTags(t)}${projEndRisk(t) ? ` <span class="tag bad" title="Acaba o está prevista después del fin objetivo del proyecto">Fuera del plazo del proyecto</span>` : ''}</td><td><span class="tag ${o.c}">${o.t}</span></td><td>${who(t.assigneeId)}${
+    h += `<tr class="click" data-task="${t.id}"><td><span class="who"><span class="dot" style="background:${esc(p?.color || '#98a2b3')}"></span>${esc(p?.code || p?.name || '—')}</span>${p?.priv ? ' <span title="Proyecto privado: solo lo ves tú">🔒</span>' : ''}</td><td><b style="font-weight:500">${t.priv ? '<span title="Privada: solo la ves tú">🔒 </span>' : ''}${esc(t.name)}</b>${t.priority === 'alta' ? ' <span class="tag bad">alta</span>' : ''} ${depTags(t)}${projEndRisk(t) ? ` <span class="tag bad" title="Acaba o está prevista después del fin objetivo del proyecto">Fuera del plazo del proyecto</span>` : ''}</td><td><span class="tag ${o.c}">${o.t}</span></td><td>${who(t.assigneeId)}${
       collabOf(t).length
         ? ` <span class="mut" title="Colaboradores: ${esc(
             collabOf(t)
