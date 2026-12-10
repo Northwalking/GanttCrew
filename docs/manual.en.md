@@ -349,6 +349,8 @@ The **Diary** tab is a personal log of what you do each day. It is only a log: i
 - **Pending**: mark a line as *Pending* and follow it in the **Pending** view; *Resolve* records the date it
   was closed.
 - **Formatting**: `**bold**`, `*italic*`, sub-points with Shift+Enter and «- », and links.
+- **Order**: drag a line by its ⋮⋮ grip (on the left) and drop it where you want. The new order is saved and
+  also used in the month view and in downloads.
 - **Month** view and **search** to review your notes.
 - **Import…**: a Word (`.docx`) or text file in which each day starts with «Día 11/06/2026».
 - **Download…**: a period, or everything, as Word or text. The downloaded file is **not encrypted**.
@@ -736,6 +738,11 @@ an example.
 ## Version history
 
 Versions marked **whole team at once** require that nobody keeps using the previous one.
+
+### 1.6.0 · 10/12/2026
+
+- Diary: a day's lines are reordered by dragging their ⋮⋮ grip; the order is saved and used in the month view
+  and in downloads.
 
 ### 1.5.0 · 09/12/2026
 

@@ -276,6 +276,7 @@ function dvDay() {
   h += `<div id="dList">${ls
     .map(
       (l) => `<div class="dline ${l.pend ? (l.done ? 'done' : 'pend') : ''}" data-dl="${l.id}">
+      <span class="dgrip" draggable="true" title="Arrastra para cambiar el orden" aria-hidden="true">⋮⋮</span>
       <textarea class="dtx" rows="1" aria-label="Texto">${esc(l.t)}</textarea>
       <select class="dpj" title="Proyecto">${dProjOpts(l.p)}</select>
       ${
@@ -288,9 +289,9 @@ function dvDay() {
       <button type="button" class="btn sm ghost" data-ddel title="Quitar esta línea">✕</button></div>`,
     )
     .join('')}</div>
-    <div class="dline add"><input type="text" id="dNew" placeholder="Escribe lo que has hecho y pulsa Intro…" autocomplete="off"></div>
+    <div class="dline add"><span class="dgrip" style="visibility:hidden" aria-hidden="true">⋮⋮</span><input type="text" id="dNew" placeholder="Escribe lo que has hecho y pulsa Intro…" autocomplete="off"></div>
     ${ls.length ? '' : '<p class="hint">Aún no hay nada apuntado este día.</p>'}
-    <p class="mdhint">Formato: **negrita**, *cursiva*. Pulsa una línea para editarla; con Mayús+Intro añades subpuntos que empiecen por «- ».</p></div>`;
+    <p class="mdhint">Formato: **negrita**, *cursiva*. Pulsa una línea para editarla; con Mayús+Intro añades subpuntos que empiecen por «- ». Arrastra ⋮⋮ para cambiar el orden.</p></div>`;
   return h;
 }
 const dLineHtml = (day, l) =>
@@ -421,6 +422,7 @@ function bindDiario() {
       e.preventDefault();
       if (dAdd(DUI.day, nw.value)) dRender(true);
     };
+  dBindDrag();
   document.querySelectorAll('.dline[data-dl]').forEach((row) => {
     const day = row.dataset.dday || DUI.day,
       l = dFind(day, row.dataset.dl);
@@ -463,6 +465,64 @@ function bindDiario() {
     b('data-ddone', () => (l.done = todayS()));
     b('data-dundo', () => (l.done = ''));
     b('data-ddel', () => (l.x = 1));
+  });
+}
+
+// Reorders the lines of the day by dragging them by their ⋮⋮ grip
+function dBindDrag() {
+  const list = $('#dList');
+  if (!list) return;
+  const day = DUI.day;
+  let from = null;
+  const clear = () =>
+    list.querySelectorAll('.dline').forEach((r) => r.classList.remove('dragging', 'dover-top', 'dover-bot'));
+  list.querySelectorAll('.dgrip').forEach((g) => {
+    const row = g.closest('.dline');
+    g.ondragstart = (e) => {
+      from = row.dataset.dl;
+      row.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', from);
+      try {
+        e.dataTransfer.setDragImage(row, 10, 12);
+      } catch (err) {}
+    };
+    g.ondragend = () => {
+      from = null;
+      clear();
+    };
+  });
+  list.querySelectorAll('.dline[data-dl]').forEach((row) => {
+    const below = (e) => {
+      const r = row.getBoundingClientRect();
+      return e.clientY > r.top + r.height / 2;
+    };
+    row.ondragover = (e) => {
+      if (!from) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      const b = below(e);
+      row.classList.toggle('dover-bot', b);
+      row.classList.toggle('dover-top', !b);
+    };
+    row.ondragleave = () => row.classList.remove('dover-top', 'dover-bot');
+    row.ondrop = (e) => {
+      e.preventDefault();
+      const id = from || e.dataTransfer.getData('text/plain'),
+        to = row.dataset.dl,
+        b = below(e);
+      clear();
+      if (!id || id === to) return;
+      const ls = D.days[day]?.lines;
+      if (!ls) return;
+      const i = ls.findIndex((l) => l.id === id);
+      if (i < 0) return;
+      const [l] = ls.splice(i, 1);
+      const j = ls.findIndex((x) => x.id === to);
+      ls.splice(j < 0 ? ls.length : b ? j + 1 : j, 0, l);
+      dTouch(day);
+      dRender();
+    };
   });
 }
 

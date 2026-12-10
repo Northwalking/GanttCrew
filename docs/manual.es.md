@@ -362,6 +362,8 @@ La pestaña **Diario** es un registro personal de lo que haces cada día. Es sol
 - **Pendientes**: marca una línea como *Pendiente* y síguela en la vista **Pendientes**; al pulsar
   *Resolver* queda la fecha en que se cerró.
 - **Formato**: `**negrita**`, `*cursiva*`, subpuntos con Mayús+Intro y «- », y enlaces.
+- **Orden**: arrastra una línea por su asa ⋮⋮ (a la izquierda) y suéltala donde quieras. El nuevo orden se
+  guarda y se usa también en la vista del mes y en las descargas.
 - **Mes** y **buscador** para repasar lo anotado.
 - **Importar…**: un Word (`.docx`) o un texto en el que cada día empiece por «Día 11/06/2026».
 - **Descargar…**: un periodo, o todo, en Word o en texto. El archivo descargado **no va cifrado**.
@@ -757,6 +759,11 @@ un ejemplo.
 ## Historial de versiones
 
 Las versiones marcadas con **todo el equipo a la vez** obligan a que nadie siga usando la anterior.
+
+### 1.6.0 · 10/12/2026
+
+- Diario: las líneas de un día se reordenan arrastrándolas por su asa ⋮⋮; el orden se guarda y se usa en el
+  mes y en las descargas.
 
 ### 1.5.0 · 09/12/2026
 

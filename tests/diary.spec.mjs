@@ -92,3 +92,40 @@ test('the diary can be downloaded as Word and imported back', async ({ page }) =
   expect(r[1].lines[0].done).toBeFalsy();
   expect(r[1].lines[1]).toMatchObject({ pend: true, done: '2026-06-15' });
 });
+
+test('diary lines are reordered by dragging their grip, and the order is kept', async ({ page }) => {
+  const errors = await newTeam(page);
+  await show(page, 'diario');
+  for (const t of ['Uno', 'Dos', 'Tres']) {
+    await page.fill('#dNew', t);
+    await page.press('#dNew', 'Enter');
+  }
+  const order = () => page.locator('.dline[data-dl] .dtx').evaluateAll((xs) => xs.map((x) => x.value));
+  await expect.poll(order).toEqual(['Uno', 'Dos', 'Tres']);
+  // «Tres» onto the top half of «Uno» → first
+  const rows = page.locator('.dline[data-dl]');
+  await rows
+    .nth(2)
+    .locator('.dgrip')
+    .dragTo(rows.nth(0), { targetPosition: { x: 200, y: 4 } });
+  await expect.poll(order).toEqual(['Tres', 'Uno', 'Dos']);
+  // «Tres» onto the bottom half of «Dos» → last
+  await rows
+    .nth(0)
+    .locator('.dgrip')
+    .dragTo(rows.nth(2), { targetPosition: { x: 200, y: 30 } });
+  await expect.poll(order).toEqual(['Uno', 'Dos', 'Tres']);
+  await rows
+    .nth(1)
+    .locator('.dgrip')
+    .dragTo(rows.nth(0), { targetPosition: { x: 200, y: 4 } });
+  await expect.poll(order).toEqual(['Dos', 'Uno', 'Tres']);
+  // saved and read back in that order
+  await page.evaluate(async () => {
+    await dWrite();
+    await dOpen();
+    dRender();
+  });
+  await expect.poll(order).toEqual(['Dos', 'Uno', 'Tres']);
+  expect(errors).toEqual([]);
+});

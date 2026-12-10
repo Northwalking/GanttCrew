@@ -1232,7 +1232,7 @@ quedan marcadas como pendientes.	are marked as pending.
 Las que ya estén en tu diario con el mismo texto no se duplican.	Those already in your diary with the same text are not duplicated.
 : guárdalo en un sitio privado, no en la carpeta compartida.	: keep it somewhere private, not in the shared folder.
 Formato: **negrita**, *cursiva*, listas con «- » o «1. »	Formatting: **bold**, *italic*, lists with «- » or «1. »
-Formato: **negrita**, *cursiva*. Pulsa una línea para editarla; con Mayús+Intro añades subpuntos que empiecen por «- ».	Formatting: **bold**, *italic*. Click a line to edit it; Shift+Enter adds sub-points starting with «- ».
+Formato: **negrita**, *cursiva*. Pulsa una línea para editarla; con Mayús+Intro añades subpuntos que empiecen por «- ». Arrastra ⋮⋮ para cambiar el orden.	Formatting: **bold**, *italic*. Click a line to edit it; Shift+Enter adds sub-points starting with «- ». Drag ⋮⋮ to change the order.
 La planificación de la tarea la cambia el project manager. Tú puedes actualizar el estado, el avance, las horas pendientes, las fechas reales y el motivo de un bloqueo.	The task plan is changed by the project manager. You can update the status, progress, hours remaining, actual dates and the reason for a block.
 Fecha de baja	Leave date
 (último día en el equipo)	(last day in the team)
@@ -1450,3 +1450,4 @@ el proyecto y el tipo se aplican a todas las marcadas	the project and type apply
 Vaciar la lista	Empty the list
 marcada(s)	ticked
 Privada: solo la ves tú	Private: only you see it
+Arrastra para cambiar el orden	Drag to change the order

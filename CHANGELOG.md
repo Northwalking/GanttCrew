@@ -7,6 +7,11 @@ Los cambios relevantes se recogen aquí. La herramienta muestra además su fecha
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-10
+
+- Diary: lines of a day can be reordered by dragging their ⋮⋮ grip · Diario: las líneas de un día se reordenan
+  arrastrándolas por su asa ⋮⋮.
+
 ## [1.5.0] — 2026-12-09
 
 - Tasks list: private tasks and projects show the 🔒 padlock, as in the Gantt · Lista de tareas: las tareas y

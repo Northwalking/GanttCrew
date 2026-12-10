@@ -1,5 +1,9 @@
 [
   {
+    "es": "Diario: puedes cambiar el orden de las líneas de un día arrastrándolas por su asa ⋮⋮, a la izquierda. El orden se guarda y se usa también en el mes y en las descargas.",
+    "en": "Diary: you can change the order of a day's lines by dragging them by their ⋮⋮ grip, on the left. The order is saved and also used in the month view and in downloads."
+  },
+  {
     "es": "Tareas: las tareas y los proyectos privados llevan el candado 🔒 en la lista, como en el Gantt. La columna «Salud / índice» se llama ahora «Seguimiento» y el orden «Por estado de salud», «Por estado».",
     "en": "Tasks: private tasks and projects carry the 🔒 padlock in the list, as in the Gantt. The «Health / index» column is now «Follow-up» and the «By health» sort, «By status»."
   },
