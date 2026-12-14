@@ -739,6 +739,11 @@ an example.
 
 Versions marked **whole team at once** require that nobody keeps using the previous one.
 
+### 1.6.1 · 14/12/2026
+
+- Gantt: the chart adjusts to the height of the window; on laptop screens its last rows and scroll bars are no
+  longer cut off.
+
 ### 1.6.0 · 10/12/2026
 
 - Diary: a day's lines are reordered by dragging their ⋮⋮ grip; the order is saved and used in the month view

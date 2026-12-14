@@ -760,6 +760,11 @@ un ejemplo.
 
 Las versiones marcadas con **todo el equipo a la vez** obligan a que nadie siga usando la anterior.
 
+### 1.6.1 · 14/12/2026
+
+- Gantt: el diagrama se ajusta al alto de la ventana; en pantallas de portátil ya no se cortan las últimas filas
+  ni las barras de desplazamiento.
+
 ### 1.6.0 · 10/12/2026
 
 - Diario: las líneas de un día se reordenan arrastrándolas por su asa ⋮⋮; el orden se guarda y se usa en el

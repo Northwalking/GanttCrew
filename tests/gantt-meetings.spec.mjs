@@ -39,3 +39,26 @@ test('several meetings on the same day show as one marker with their number and 
   );
   expect(errors).toEqual([]);
 });
+
+test('the Gantt box ends inside the window on a laptop screen, with its scroll bars visible', async ({
+  page,
+}) => {
+  for (const [w, h] of [
+    [1366, 640],
+    [1920, 1000],
+  ]) {
+    await page.setViewportSize({ width: w, height: h });
+    if (w === 1366) {
+      const errors = await newTeam(page);
+      await show(page, 'gantt');
+      expect(errors).toEqual([]);
+    }
+    await page.waitForTimeout(150);
+    const r = await page.evaluate(() => ({
+      bottom: $('#gw').getBoundingClientRect().bottom,
+      vh: innerHeight,
+    }));
+    expect(r.bottom).toBeLessThanOrEqual(r.vh);
+    expect(r.bottom).toBeGreaterThan(r.vh - 40);
+  }
+});

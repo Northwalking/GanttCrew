@@ -1,5 +1,9 @@
 [
   {
+    "es": "Gantt: el diagrama se ajusta al alto de la ventana. En pantallas de portátil ya no se corta por abajo y siempre ves sus barras de desplazamiento.",
+    "en": "Gantt: the chart adjusts to the height of the window. On laptop screens it is no longer cut off at the bottom and its scroll bars are always visible."
+  },
+  {
     "es": "Diario: puedes cambiar el orden de las líneas de un día arrastrándolas por su asa ⋮⋮, a la izquierda. El orden se guarda y se usa también en el mes y en las descargas.",
     "en": "Diary: you can change the order of a day's lines by dragging them by their ⋮⋮ grip, on the left. The order is saved and also used in the month view and in downloads."
   },

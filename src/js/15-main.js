@@ -1,3 +1,14 @@
+/* ---------- alto del Gantt ---------- */
+// The Gantt box fills the window from where it starts down to the bottom edge, so its own scroll bars
+// (and the last rows) stay visible whatever the height of the toolbar above it (it wraps on small screens)
+function fitGw() {
+  const gw = $('#gw');
+  if (!gw) return;
+  const top = gw.getBoundingClientRect().top + window.scrollY;
+  gw.style.maxHeight = Math.max(260, Math.floor(window.innerHeight - top - 14)) + 'px';
+}
+window.addEventListener('resize', () => fitGw());
+
 /* ---------- arrastre de barras ---------- */
 function bindDrag() {
   const gw = $('#gw');
@@ -124,6 +135,7 @@ function render() {
   }[UI.view];
   $('#main').innerHTML = V();
   const gw = $('#gw');
+  fitGw();
   if (gw) {
     gw.dataset.v = UI.view;
     gw.dataset.y = UI.year;

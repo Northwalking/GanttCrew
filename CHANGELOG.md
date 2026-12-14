@@ -7,6 +7,12 @@ Los cambios relevantes se recogen aquí. La herramienta muestra además su fecha
 
 ## [Unreleased]
 
+## [1.6.1] — 2026-12-14
+
+- Gantt: the chart now fills the window down to its bottom edge, so on laptop screens its last rows and scroll
+  bars are no longer cut off · Gantt: el diagrama ocupa la ventana hasta el borde inferior, y en pantallas de
+  portátil ya no se cortan las últimas filas ni las barras de desplazamiento.
+
 ## [1.6.0] — 2026-12-10
 
 - Diary: lines of a day can be reordered by dragging their ⋮⋮ grip · Diario: las líneas de un día se reordenan
